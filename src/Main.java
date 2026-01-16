@@ -1,88 +1,56 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import entity.Assurance;
+import repository.impl.AssuranceRepository;
+import repository.InterfaceAssurance;
+
+import java.awt.*;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
 
-        //====================polymorphisme d'objet(tableau qui vas garder tous les tableaux)===========================
-        Assurance[] assurances=new Assurance[6];
-
-
-        //===================assurance auto========================================
-        AssuranceAutomobile assuranceAutomobile=new AssuranceAutomobile(
-                "modou diop",
-                100000,
-                "AD124DK",
-                5,
-                10
-        );
-        AssuranceAutomobile assuranceAutomobile2=new AssuranceAutomobile(
-                "ami diop",
-                10000,
-                "AD120DK",
-                10,
-                20
-        );
-        //===================fin===================================================
+        /// ===========================C'EST SEULEMENT POUR VERIFIER LA CONNECTION=================
+        //on instancie
+        //Database database= new Database();
+        //maintenant on appelle la fontion getconnection pour la connexion
+        //database.getConnection();
+        //=========================FIN===============================
 
 
 
-        //===================assurance habitat========================================
-        AssuranceHabitation assuranceHabitation=new AssuranceHabitation(
-                "awa diop",
-                10000,
-                "dakar",
-                250,
-                false
-        );
-        AssuranceHabitation assuranceHabitation2=new AssuranceHabitation(
-                "tata diop",
-                10000,
-                "thies",
-                200,
-                false
-        );
-        //===================fin==============================================
+        //on instancie
+        AssuranceRepository assuranceRepository=new AssuranceRepository();
 
 
-        //========================Assurance vie===========================
-        AssuranceVie assuranceVie=new AssuranceVie(
-                "DARO diop",
-                20000,
-                20,
-                2000,
-                "daro"
-        );
-        AssuranceVie assuranceVie2=new AssuranceVie(
-                "pape diop",
-                30000,
-                30,
-                3000,
-                "pape"
-        );
-        //=============================fin==================================
+        //========================on insert .le numero est gerer par la classe=============================================
+       // assuranceRepository.insetAssurance(new Assurance("aminata",2000000));
+        //========================fin==========================================
+
+        //=====================suppresion=============================
+        //assuranceRepository.deleteAssurance(1);
+        //===========================fin======================================
+
+
+        //=========================recuperation par id==============================
+        assuranceRepository.getAssurance(2);
+        //===============================fin========================================
 
 
 
-        //======================les 6 tableau============================
-        assurances[0]=assuranceAutomobile;
-        assurances[1]=assuranceAutomobile2;
-        assurances[2]=assuranceHabitation;
-        assurances[3]=assuranceHabitation2;
-        assurances[4]=assuranceVie;
-        assurances[5]=assuranceVie2;
-        //==========fin====================
+        //====================mis a jour =================================
+            Assurance assurance=assuranceRepository.getAssurance(2);
+            assurance.setMontantCotisation(20000001);
+            assurance.setNomClient("tata");
+            assuranceRepository.updateAssurance(assurance);
+        //===========================fin==============================
 
 
+        //==========================get all()affiche========================================
+//        List<Assurance> assurances= assuranceRepository.getAssurances();
+//        for (Assurance assurance: assurances){
+//            System.out.println(assurance);
+//        }
+        //=======================fin=====================================================
 
-
-    //========================instancier gestionnaireAssurance=======================
-    GestionnaireAssurance gestionnaireAssurance=new GestionnaireAssurance();
-
-    //les testes ca permet d'afficher tous les assurances en un seul tableau
-       // gestionnaireAssurance.afficherInfos(assurances);
-
-        //=======AssuranceEnum ca permet de preciser quel assurance on veut afficher===========
-    gestionnaireAssurance.afficherInfos(assurances,AssuranceEnum.vie.label);
 
 
 

@@ -1,7 +1,9 @@
+package enumeration;
+
 public enum AssuranceEnum {
-    habitat("Assurance Habitation"),
-    auto("Assurance auto"),
-    vie("Assurance vie");
+    habitat("entity.Assurance Habitation"),
+    auto("entity.Assurance auto"),
+    vie("entity.Assurance vie");
 
     //========fonction=========================
     public String label;

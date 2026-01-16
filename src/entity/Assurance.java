@@ -1,5 +1,8 @@
-public abstract class Assurance {
+package entity;
+
+public  class Assurance {
     //Les attributs communs à toutes les assurances
+    protected int id;
     protected String numeroContrat;
     protected String nomClient;
     protected double montantCotisation;
@@ -18,10 +21,21 @@ public abstract class Assurance {
         this.montantCotisation = montantCotisation;
         this.numeroContrat=generateNumeroContrat();
     }
+
+    //constructeur pour recuperer les 4 arguments==============
+
+
+    public Assurance(int id, String numeroContrat, String nomClient, double montantCotisation) {
+        this.id = id;
+        this.numeroContrat = numeroContrat;
+        this.nomClient = nomClient;
+        this.montantCotisation = montantCotisation;
+    }
+
     //===pour gerer le format du numero====
     private String generateNumeroContrat(){
         //la fonction format permet de donner le format en java
-        return String.format("%04d",compteurContrats++);
+        return "ASS" + String.format("%04d", compteurContrats++);
     }
     //==========================fin======================================
 
@@ -37,6 +51,11 @@ public abstract class Assurance {
 
 
     //=====================getter et setter============================================
+
+    public int getId() {
+        return id;
+    }
+
     public String getNumeroContrat() {
         return numeroContrat;
     }
@@ -83,7 +102,7 @@ public abstract class Assurance {
     //=============================to string========================================
     @Override
     public String toString() {
-        return "Assurance{" +
+        return "entity.Assurance{" +
                 "numeroContrat='" + numeroContrat + '\'' +
                 ", nomClient='" + nomClient + '\'' +
                 ", montantCotisation=" + montantCotisation +
@@ -94,7 +113,11 @@ public abstract class Assurance {
 
 
     //=====================================Méthodes abstraites======================
-    public  abstract double calculerPrime();
-    public abstract String getTypeAssurance();
+    public   double calculerPrime(){
+        return 0;
+    }
+    public  String getTypeAssurance(){
+        return "Assuarnce";
+    }
     //=============================fin=====================================
 }

@@ -1,6 +1,8 @@
+package entity;
+
 public  class  AssuranceAutomobile extends Assurance{
 
-    //Les attributs spécifiques a Assurance Automobile
+    //Les attributs spécifiques a entity.Assurance Automobile
     private String immatriculation;
     private  int puissanceFiscale;
     public int bonusMalus;
@@ -24,7 +26,7 @@ public  class  AssuranceAutomobile extends Assurance{
 
     @Override
     public String getTypeAssurance() {
-        return "Assurance auto";
+        return "entity.Assurance auto";
 
     }
 
@@ -32,7 +34,7 @@ public  class  AssuranceAutomobile extends Assurance{
     //==================to string=========================================
     @Override
     public String toString() {
-        return "AssuranceAutomobile{" +
+        return "entity.AssuranceAutomobile{" +
                 "immatriculation='" + immatriculation + '\'' +
                 ", puissanceFiscale=" + puissanceFiscale +
                 ", bonusMalus=" + bonusMalus +

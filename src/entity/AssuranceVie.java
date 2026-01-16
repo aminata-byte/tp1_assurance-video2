@@ -1,5 +1,7 @@
+package entity;
+
 public class AssuranceVie  extends Assurance{
-    //Les attributs spécifiques à Assurance Vie
+    //Les attributs spécifiques à entity.Assurance Vie
     private int ageAssure;
     private double capitalGaranti;
     private String beneficiaire;
@@ -23,7 +25,7 @@ public class AssuranceVie  extends Assurance{
 
     @Override
     public String getTypeAssurance() {
-        return "Assurance vie";
+        return "entity.Assurance vie";
     }
 
 
@@ -31,7 +33,7 @@ public class AssuranceVie  extends Assurance{
 
     @Override
     public String toString() {
-        return "AssuranceVie{" +
+        return "entity.AssuranceVie{" +
                 "ageAssure=" + ageAssure +
                 ", capitalGaranti=" + capitalGaranti +
                 ", beneficiaire='" + beneficiaire + '\'' +

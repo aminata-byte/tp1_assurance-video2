@@ -1,5 +1,7 @@
+package entity;
+
 public class AssuranceHabitation extends Assurance {
-    //Les attributs spécifiques a Assurance Habitation
+    //Les attributs spécifiques a entity.Assurance Habitation
     private String adresse;
     private double superficie;
     private boolean zoneRisque;
@@ -21,7 +23,7 @@ public class AssuranceHabitation extends Assurance {
 
     @Override
     public String getTypeAssurance() {
-        return "Assurance Habitation";
+        return "entity.Assurance Habitation";
     }
 
 
@@ -29,7 +31,7 @@ public class AssuranceHabitation extends Assurance {
 
     @Override
     public String toString() {
-        return "AssuranceHabitation{" +
+        return "entity.AssuranceHabitation{" +
                 "adresse='" + adresse + '\'' +
                 ", superficie=" + superficie +
                 ", zoneRisque=" + zoneRisque +
