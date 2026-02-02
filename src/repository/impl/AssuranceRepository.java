@@ -2,7 +2,7 @@ package repository.impl;
 
 import entity.Assurance;
 import repository.Database;
-import repository.InterfaceAssurance;
+import repository.InterfaceCrud;
 import repository.InterfaceCrud;
 
 import java.sql.Connection;

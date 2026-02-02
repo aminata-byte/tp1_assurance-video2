@@ -1,37 +1,34 @@
 package repository.impl;
 
-//=======================on a besoin de ca ici c'est un
-// exemple pour montrer qu'on peut implementer plusieurs a travers l'interfaceassurance=======================
+import repository.InterfaceCrud;
 import entity.Assurance;
-import repository.InterfaceAssurance;
 
 import java.util.List;
 
-public class AssuranceNoSqlRepository implements InterfaceAssurance {
-
+public class AssuranceNoSqlRepository implements InterfaceCrud<Assurance> {
 
     @Override
-    public List<Assurance> getAssurances() {
+    public List<Assurance> getAll() {
         return List.of();
     }
 
     @Override
-    public void insetAssurance(Assurance assurance) {
-
+    public void insert(Assurance assurance) {
+        // Implémentation pour NoSQL (MongoDB, etc.)
     }
 
     @Override
-    public void deleteAssurance(int id) {
-
+    public void delete(int id) {
+        // Implémentation pour NoSQL
     }
 
     @Override
-    public Assurance getAssurance(int id) {
+    public Assurance get(int id) {
         return null;
     }
 
     @Override
-    public void updateAssurance(Assurance assurance) {
-
+    public void update(Assurance assurance) {
+        // Implémentation pour NoSQL
     }
 }
